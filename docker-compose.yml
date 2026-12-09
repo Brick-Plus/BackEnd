@@ -12,5 +12,15 @@ services:
     ports:
       - "3307:3306"
 
+  phpmyadmin:
+    image: phpmyadmin
+    container_name: db_phpmyadmin
+    environment:
+      PMA_HOST: db
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
 volumes:
   database:
