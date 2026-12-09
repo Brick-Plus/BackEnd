@@ -1,8 +1,18 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+// US3.1 : connexion / inscription (routes publiques, limitées à 10 essais/min)
+Route::middleware('throttle:10,1')->prefix('auth')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/google', [AuthController::class, 'google']);
+});
+
+Route::middleware('auth:sanctum')->group(function () {
+    // Espace administrateur : mettre ici toutes les routes admin.
+    Route::middleware('admin')->prefix('admin')->group(function () {
+        Route::get('/ping', fn () => ['message' => 'ok']);
+    });
+});
