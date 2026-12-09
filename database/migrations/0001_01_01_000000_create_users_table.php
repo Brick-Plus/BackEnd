@@ -13,10 +13,19 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('first_name');
+            $table->string('last_name');
             $table->string('email')->unique();
+            $table->string('role')->default('customer'); // customer | admin
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('password')->nullable(); // null pour un compte Google
+            $table->string('google_id')->nullable()->unique();
+            $table->string('phone_number')->nullable();
+            $table->string('delivery_address')->nullable();
+            $table->string('billing_address')->nullable();
+            $table->string('country')->nullable();
+            $table->string('profile_picture')->nullable(); // chemin ou URL de l'image
+            $table->boolean('is_subscribed')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });

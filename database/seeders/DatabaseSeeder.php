@@ -11,15 +11,12 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Comptes de dev (mot de passe : "password").
+     * Un admin ne peut pas être créé via l'API, seulement ici.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::factory()->admin()->create(['email' => 'admin@brickplus.test']);
+        User::factory()->create(['email' => 'client@brickplus.test']);
     }
 }
